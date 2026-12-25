@@ -1,18 +1,21 @@
-import { Routes, Route } from "react-router-dom"
-import AllProjects from "./pages/AllProjects.jsx"
-import Home from "./pages/Home.jsx"
-import Navbar from "./components/Navbar"
+import { MotionConfig } from "framer-motion"
+import { Navigate, Route, Routes } from "react-router-dom"
 import Footer from "./components/Footer"
+import Navbar from "./components/Navbar"
+import Home from "./pages/Home"
 
 function App() {
   return (
-    <>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home/>}/>
-      </Routes>
-      <Footer />
-    </>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#0a0a0c] text-zinc-100">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <Footer />
+      </div>
+    </MotionConfig>
   )
 }
 

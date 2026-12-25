@@ -1,181 +1,262 @@
-import { useEffect, useState } from "react"
-import { projects } from "./projects"
-import { ArrowUpRight } from "lucide-react"
-import { motion } from "framer-motion"
-import { Link } from "react-router-dom"
-
+import { useMemo, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react"
+import { PROJECT_FILTERS, projects } from "../data/projects"
+import SectionHeading from "./SectionHeading"
 
 const Projects = () => {
-  const [selectedFilters, setSelectedFilters] = useState([]);
-  const [filteredItems, setFilteredItems] = useState(projects)
+  const [activeFilter, setActiveFilter] = useState("All")
 
-  let filter = ["Frontend", "Backend", "Fullstack", "API", "Database"]
-  let active = "bg-[#4fc3f7]/30 border border-[#4fc3f7] text-white scale-105 font-bold"
+  const featuredProject = useMemo(
+    () => projects.find((project) => project.featured),
+    []
+  )
 
-  const handleFilterButtonClick = (selectedCategory) => {
-    if (selectedFilters.includes(selectedCategory)){
-      let filters = selectedFilters.filter((exclude) => exclude !== selectedCategory);
-      setSelectedFilters(filters)
-    }else {
-      setSelectedFilters([...selectedFilters, selectedCategory])
-    }
-  }
-
-  const filterItems = () => {
-    if (selectedFilters.length > 0) {
-      const tempItems = projects.filter((item) => {
-        const itemCategories = Array.isArray(item.category) ? item.category : [item.category];
-        return selectedFilters.some(filter => itemCategories.includes(filter));
-      });
-      setFilteredItems(tempItems);
-    } else {
-      setFilteredItems(projects);
-    }
-  };
-
-  useEffect(()=>{
-    filterItems();
-  }, [selectedFilters])
-
-
+  const gridProjects = useMemo(() => {
+    const others = projects.filter((project) => !project.featured)
+    if (activeFilter === "All") return others
+    return projects.filter((project) => project.categories.includes(activeFilter))
+  }, [activeFilter])
 
   return (
-    <section className="w-full bg-[#1a1a1a] px-4 scroll-mt-10" id="projects"> 
-      <div className="relative max-w-5xl mx-auto flex flex-col items-center px-4 sm:px-8 lg:px-12 py-12 overflow-hidden">
-        
-        {/* Header - Animates in from top */}
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          viewport={{ once: true }}
-          className="flex items-center flex-col py-8"
-        >
-          <h1 className="text-white lg:text-5xl text-3xl font-bold">
-            Projects
-          </h1>
-          <p className="lg:text-lg text-sm font-bold inline-block bg-gradient-to-r from-[#56bdeb] to-[#ceeefd] text-transparent bg-clip-text">
-            Some of my work
-          </p>
-        </motion.div>
+    <section
+      id="projects"
+      className="relative w-full border-t border-white/[0.05] py-20 sm:py-28 px-5 sm:px-8 scroll-mt-16"
+    >
+      {/* Subtle accent wash */}
+      <div className="pointer-events-none absolute right-0 top-32 h-96 w-96 rounded-full bg-sky-500/[0.06] blur-[120px]" />
 
-        {/* <div className="flex text-[#a9a9a9] text-sm gap-4 flex-wrap justify-center items-center">
-          {filter.map((category, index) => (
-            <p
-              key={index}
-              onClick={()=> handleFilterButtonClick(category)}
-              className={
-                `cursor-pointer
-                border border-white/10
-                text-xl 
-                w-40 m-auto text-center
-                rounded-full
-                transition-all duration-300 ease-out
-                hover:border-[#4fc3f7]
-                hover:text-white
-                hover:bg-[#4fc3f7]/10
-                hover:scale-105 ${selectedFilters.includes(category) ? active : ""}`
-              }
-            >
-              {category}
-            </p>
-          ))}
-        </div> */}
+      <div className="relative max-w-6xl mx-auto">
+        <SectionHeading
+          index="03"
+          eyebrow="Selected Work"
+          title="Projects"
+          description="A selection of full-stack applications, backend APIs, and responsive interfaces I've designed and shipped."
+        />
 
-
-          <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full">          {filteredItems.map((project, index) => (
-            <motion.div
-              key={project.id}
-              // Animation Props
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true, margin: "-50px" }} 
-              
-              className="group relative w-full bg-[#1a1a1a] rounded-xl border border-white/5 ..."
-            >
-              {/* Image */}
-              <div className="h-44 overflow-hidden rounded-t-xl">
-                <img
-                  src={project.image}
-                  alt={project.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                />
+        {/* Featured Project Spotlight */}
+        {featuredProject && activeFilter === "All" && (
+          <motion.article
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+            viewport={{ once: true, margin: "-60px" }}
+            className="group relative mb-14 overflow-hidden rounded-3xl border border-white/[0.1] bg-gradient-to-br from-zinc-900/90 via-zinc-900/60 to-[#0e171b]/80 p-5 sm:p-7 lg:p-9 transition-colors hover:border-emerald-400/35"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Mock Browser Frame */}
+              <div className="lg:col-span-7">
+                <a
+                  href={featuredProject.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl"
+                >
+                  <div className="flex items-center gap-2 border-b border-white/[0.08] bg-zinc-900/90 px-4 py-2.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" aria-hidden="true" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" aria-hidden="true" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" aria-hidden="true" />
+                    <span className="ml-3 flex-1 truncate rounded-md bg-zinc-950/80 px-3 py-1 font-mono text-[11px] text-zinc-400">
+                      https://{featuredProject.displayUrl}
+                    </span>
+                  </div>
+                  <div className="aspect-[16/9] overflow-hidden bg-zinc-100">
+                    <img
+                      src={featuredProject.image}
+                      alt={`${featuredProject.name} — ${featuredProject.subtitle}`}
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </a>
               </div>
 
-              {/* Content */}
-              <div className="p-5 flex flex-col h-full">
-                <h3 className="text-white font-semibold mb-1 text-lg">
-                  {project.name}
+              {/* Project Details */}
+              <div className="lg:col-span-5 flex flex-col items-start">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-300 mb-4">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  New · Featured Project
+                </span>
+
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
+                  {featuredProject.name}
                 </h3>
+                <p className="mt-1 font-mono text-xs sm:text-sm text-sky-300">
+                  {featuredProject.subtitle}
+                </p>
 
-                {/* Description Wrapper */}
-                <div className="relative group/tooltip inline-block max-w-full">
-                  <p className="truncate text-gray-400 text-sm cursor-help">
-                    {project.description}
-                  </p>
+                <p className="mt-4 text-sm text-zinc-300 leading-relaxed">
+                  {featuredProject.description}
+                </p>
 
-                  {/* Tooltip */}
-                  <div
-                    className="
-                      pointer-events-none
-                      absolute bottom-full left-1/2 -translate-x-1/2 mb-2
-                      opacity-0 group-hover/tooltip:opacity-100
-                      transition-opacity duration-200
-                      bg-white text-gray-900 text-xs font-medium
-                      px-3 py-2 rounded-lg
-                      shadow-xl
-                      wrap-anywhere
-                      w-64 whitespace-normal
-                      z-50
-                    "
-                  >
-                    {project.description}
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-white"></div>
-                  </div>
-                </div>
+                {featuredProject.highlights && (
+                  <ul className="mt-5 space-y-2">
+                    {featuredProject.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300"
+                      >
+                        <CheckCircle2
+                          className="h-4 w-4 shrink-0 text-emerald-400"
+                          aria-hidden="true"
+                        />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
-                {/* Tech Tags */}
-                {/* <div className="flex flex-wrap gap-2 mb-4 mt-2">
-                  {project.techs.map((tech, index) => (
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {featuredProject.techs.map((tech) => (
                     <span
-                      key={index}
-                      className="text-gray-400 text-[10px] uppercase tracking-wider border border-white/10 px-2 py-1 rounded"
+                      key={tech}
+                      className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-zinc-200"
                     >
                       {tech}
                     </span>
                   ))}
-                </div> */}
+                </div>
 
-                {/* Arrow Button */}
-                <div className="absolute bottom-4 right-4 z-10">
-                  <a 
-                    href={project.url}
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <a
+                    href={featuredProject.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-[#4fc3f7] hover:bg-[#3ba8d4] transition-colors rounded-full p-2 cursor-pointer shadow-lg shadow-[#4fc3f7]/20 block"
+                    className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-all hover:bg-emerald-300 hover:shadow-[0_0_24px_rgba(52,211,153,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                   >
-                    <ArrowUpRight className="text-white w-5 h-5" />
+                    <span>Visit Live App</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
-        
-        {/* Button - Animates in last */}
-        {/* <motion.button 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="flex justify-center items-center text-white border border-[#484e53] hover:bg-[#4fc3f7] transition rounded-full w-52 h-12 m-10 cursor-pointer z-100"
-        >
-          <Link to="/projects">
-            View All
-          </Link>
-        </motion.button> */}
+            </div>
+          </motion.article>
+        )}
 
+        {/* Filter Bar */}
+        <div
+          role="tablist"
+          aria-label="Filter projects by category"
+          className="mb-10 flex flex-wrap items-center justify-center gap-2"
+        >
+          {PROJECT_FILTERS.map((category) => {
+            const isActive = activeFilter === category
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveFilter(category)}
+                className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  isActive ? "text-zinc-950" : "text-zinc-400 hover:text-zinc-100"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeProjectFilter"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-sky-400"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Projects Grid */}
+        <motion.div
+          layout
+          className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence mode="popLayout">
+            {gridProjects.map((project, index) => (
+              <motion.article
+                layout
+                key={project.id}
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, delay: index * 0.04, ease: "easeOut" }}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900/45 transition-colors duration-300 hover:border-sky-400/35 hover:bg-zinc-900/75"
+              >
+                {/* Thumbnail */}
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative block aspect-[16/10] overflow-hidden bg-zinc-950 border-b border-white/[0.06]"
+                >
+                  <img
+                    src={project.image}
+                    alt={`${project.name} screenshot`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"
+                    aria-hidden="true"
+                  />
+                  <span className="absolute top-3 left-3 rounded-full border border-white/15 bg-zinc-950/75 backdrop-blur-md px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200">
+                    {project.categories[0]}
+                  </span>
+                </a>
+
+                {/* Card Body */}
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="mb-2">
+                    <h3 className="text-lg font-semibold text-zinc-100 tracking-tight group-hover:text-sky-300 transition-colors">
+                      {project.name}
+                    </h3>
+                    {project.subtitle && (
+                      <p className="font-mono text-[11px] text-zinc-500 mt-0.5">
+                        {project.subtitle}
+                      </p>
+                    )}
+                  </div>
+
+                  <p className="text-sm text-zinc-400 leading-relaxed line-clamp-3">
+                    {project.description}
+                  </p>
+
+                  {/* Tech Pills */}
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.techs.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-zinc-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Card Footer */}
+                  <div className="mt-auto pt-5 flex items-center justify-between border-t border-white/[0.05]">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-400 transition-colors hover:text-sky-300"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    {project.featured && (
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                        Featured
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   )

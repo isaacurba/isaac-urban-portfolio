@@ -1,17 +1,18 @@
 import Main from "../components/Main"
-import About from "../components/AboutMe"
-import IDo from "../components/WhatIDo"  
-import Projects from "../components/Project.jsx"
+import AboutMe from "../components/AboutMe"
+import WhatIDo from "../components/WhatIDo"
+import Projects from "../components/Project"
 import GetInTouch from "../components/GetInTouch"
+
 const Home = () => {
   return (
-    <div>
-        <Main />
-        <About />
-        <IDo />  
-        <Projects />
-        <GetInTouch />
-    </div>
+    <main>
+      <Main />
+      <AboutMe />
+      <WhatIDo />
+      <Projects />
+      <GetInTouch />
+    </main>
   )
 }
 

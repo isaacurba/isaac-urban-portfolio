@@ -1,88 +1,142 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import { motion } from "framer-motion"
+import { Download, Layers, Server, ShieldCheck } from "lucide-react"
+import { PROFILE, STACK_GROUPS } from "../data/portfolio"
+import SectionHeading from "./SectionHeading"
+
+const highlights = [
+  {
+    icon: Layers,
+    label: "Full-Stack Architecture",
+    detail: "End-to-end delivery from responsive React UIs to RESTful backend APIs.",
+  },
+  {
+    icon: Server,
+    label: "Structured Backend Systems",
+    detail: "Clean service layers with Spring Boot, FastAPI, Node.js, MongoDB, and MySQL.",
+  },
+  {
+    icon: ShieldCheck,
+    label: "Testing & Reliability",
+    detail: "Automated checks using JUnit and pytest to keep features dependable.",
+  },
+]
 
 const AboutMe = () => {
-
-  // Animation variants to keep the code clean
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2 // Delay between each child animation
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" }
-    }
-  }
-
   return (
-    <section className='w-full bg-[#1a1a1a] px-4 scroll-mt-10' id='about'>
-      <div className="relative max-w-4xl mx-auto flex flex-col items-center px-2 py-12 sm:px-6 lg:px-12 overflow-hidden">
-            {/* Header - Slide Down */}
-            <motion.div 
-              initial={{ opacity: 0, y: -20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className='flex items-center flex-col py-8'
-            >
-                <h1 className='text-white lg:text-5xl text-3xl font-bold'>
-                    About Me
-                </h1>
+    <section
+      id="about"
+      className="relative w-full py-20 sm:py-28 px-5 sm:px-8 scroll-mt-16"
+    >
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading
+          index="01"
+          eyebrow="About Me"
+          title="Building software that is clean, reliable, and practical."
+          align="left"
+        />
 
-                <p className="lg:text-lg text-sm font-bold inline-block
-                    bg-gradient-to-r from-[#56bdeb] to-[#ceeefd]
-                    text-transparent bg-clip-text">
-                    Get to know me
-                </p>                
-            </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Narrative */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            viewport={{ once: true, margin: "-60px" }}
+            className="lg:col-span-6 space-y-5 text-zinc-400 text-sm sm:text-base leading-relaxed"
+          >
+            <p>
+              I&apos;m a software developer focused on building reliable web applications and
+              well-structured backend systems. I enjoy solving real-world problems, writing
+              maintainable code, and understanding how every layer of an application fits together.
+            </p>
 
-            {/* Content Container - Staggers the paragraphs */}
-            <motion.div 
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className='text-white flex flex-col gap-5 items-center'
-            >
-                <motion.p variants={itemVariants} className="text-center text-white lg:text-lg text-sm">
-                  I’m a software developer focused on building reliable web applications and backend systems. I enjoy solving problems, writing clean and maintainable code, and understanding how different parts of an application work together.
-                </motion.p>
+            <p>
+              My core toolkit spans{" "}
+              <span className="text-zinc-200 font-medium">Java, Python, TypeScript, and JavaScript</span>
+              , working with frameworks like{" "}
+              <span className="text-zinc-200 font-medium">Spring Boot, React, FastAPI, and Node.js</span>{" "}
+              alongside <span className="text-zinc-200 font-medium">MongoDB, MySQL, and SQLAlchemy</span>.
+              I integrate testing with <span className="text-zinc-200 font-medium">JUnit and pytest</span>{" "}
+              so features stay dependable as products grow.
+            </p>
 
-                <motion.p variants={itemVariants} className="text-center text-white lg:text-lg text-sm">
-                  I work with Java, Python, and JavaScript, using technologies such as FastAPI, Node.js, React, SQLAlchemy, and MySQL. I integrate testing into my projects using tools like JUnit and pytest to maintain reliable and well-tested applications.
-                </motion.p>
+            <p>
+              I bring a practical, results-oriented approach to software engineering and thrive in
+              collaborative remote teams. I&apos;m open to opportunities where I can contribute
+              effectively and ship software people rely on.
+            </p>
 
-                <motion.p variants={itemVariants} className="text-center text-white lg:text-lg text-sm">
-                  I bring a practical, results-focused approach to software development, with experience building reliable applications and solving real-world technical problems. I’m open to opportunities where I can apply my skills, contribute effectively, and deliver high-quality software.
-                </motion.p>
-            </motion.div>
+            <div className="pt-3">
+              <a
+                href={PROFILE.resumePath}
+                download={PROFILE.resumeFilename}
+                className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-sky-400/10 px-5 py-2.5 text-sm font-medium text-sky-300 transition-all hover:border-sky-400/60 hover:bg-sky-400/15 hover:text-sky-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+            </div>
+          </motion.div>
 
-            {/* Button - Scale In */}
-            <motion.a 
-              href="/Isaac_Urban_CV.pdf"
-              download="Isaac_Urban_CV.pdf"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              whileHover={{ scale: 1.05, backgroundColor: "rgba(79, 195, 247, 0.1)" }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.3, delay: 0.6 }}
-              viewport={{ once: true }}
-              className="border border-[#4fc3f7] text-white px-4 py-3 rounded-full  hover:text-white transition-colors duration-300 my-9 lg:text-xl text-sm hover:bg-[#4fc3f7]"
-            >
-                Download Resume
-            </motion.a>
-            
+          {/* Tech Stack Bento Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+            viewport={{ once: true, margin: "-60px" }}
+            className="lg:col-span-6 rounded-2xl border border-white/[0.08] bg-zinc-900/45 p-6 sm:p-8"
+          >
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/[0.06]">
+              <h3 className="text-base font-semibold text-zinc-100">Core Tech Stack</h3>
+              <span className="font-mono text-xs text-zinc-500">stack.config</span>
+            </div>
+
+            <div className="space-y-6">
+              {STACK_GROUPS.map((group) => (
+                <div key={group.title}>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500 mb-2.5">
+                    {group.title}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-sky-400/35 hover:text-sky-200"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
-        
+
+        {/* Highlights Strip */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {highlights.map(({ icon: Icon, label, detail }, index) => (
+            <motion.div
+              key={label}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              viewport={{ once: true, margin: "-40px" }}
+              className="flex items-start gap-4 rounded-2xl border border-white/[0.06] bg-zinc-900/30 p-5"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sky-400">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-zinc-100">{label}</h3>
+                <p className="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                  {detail}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

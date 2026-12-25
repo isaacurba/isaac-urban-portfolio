@@ -1,118 +1,93 @@
-import { Layout, Server, Database, Code, Cloud, Zap } from "lucide-react"
 import { motion } from "framer-motion"
+import { Cloud, Code2, Database, Layout, Server, Zap } from "lucide-react"
+import SectionHeading from "./SectionHeading"
+
+const services = [
+  {
+    index: "01",
+    icon: Layout,
+    title: "Frontend Development",
+    desc: "Responsive, accessible, and fast user interfaces crafted with React, TypeScript, and Tailwind CSS.",
+  },
+  {
+    index: "02",
+    icon: Server,
+    title: "Backend & API Design",
+    desc: "Secure, structured server-side applications and RESTful APIs built with Spring Boot, FastAPI, and Node.js.",
+  },
+  {
+    index: "03",
+    icon: Database,
+    title: "Database Architecture",
+    desc: "Designing and managing MongoDB and MySQL schemas focused on data integrity, clarity, and query speed.",
+  },
+  {
+    index: "04",
+    icon: Code2,
+    title: "Full-Stack Solutions",
+    desc: "End-to-end product delivery connecting polished client interfaces seamlessly to dependable backend logic.",
+  },
+  {
+    index: "05",
+    icon: Cloud,
+    title: "Deployment & Hosting",
+    desc: "Deploying web apps and APIs across modern cloud platforms with reliable environment configuration.",
+  },
+  {
+    index: "06",
+    icon: Zap,
+    title: "Performance & Testing",
+    desc: "Optimizing runtime speed and safeguarding reliability through clean code and automated testing.",
+  },
+]
 
 const WhatIDo = () => {
-
-  const services = [
-    {
-      icon: <Layout />,
-      title: "Frontend Development",
-      desc: "Building responsive, accessible, and modern user interfaces using React and modern CSS frameworks."
-    },
-    {
-      icon: <Server />,
-      title: "Backend Development",
-      desc: "Developing secure and scalable server-side applications and RESTful APIs."
-    },
-    {
-      icon: <Database />,
-      title: "Database Management",
-      desc: "Designing and managing databases to ensure performance, reliability, and data integrity."
-    },
-    {
-      icon: <Code />,
-      title: "Full-Stack Solutions",
-      desc: "Delivering complete web solutions from frontend interfaces to backend logic."
-    },
-    {
-      icon: <Cloud />,
-      title: "Deployment & Hosting",
-      desc: "Deploying applications and managing environments for smooth production releases."
-    },
-    {
-      icon: <Zap />,
-      title: "Performance Optimization",
-      desc: "Improving application speed, scalability, and overall user experience."
-    }
-  ]
-
-  // Container variants for the stagger effect
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15 // Time between each card appearing
-      }
-    }
-  }
-
-  // Card variants
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" }
-    }
-  }
-
   return (
-    <section className='w-full bg-[#1a1a1a] px-4 scroll-mt-10' id='services'>
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center px-4 sm:px-8 lg:px-12 py-12 overflow-hidden">
-          {/* Header - Fade In Up */}
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className='flex items-center flex-col py-8'
-          >
-              <h1 className='text-white lg:text-5xl text-3xl font-bold'>
-                  What I do
-              </h1>
+    <section
+      id="services"
+      className="relative w-full border-t border-white/[0.05] py-20 sm:py-28 px-5 sm:px-8 scroll-mt-16"
+    >
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading
+          index="02"
+          eyebrow="Services"
+          title="What I do"
+          description="Practical engineering across the stack—focused on clean architecture, maintainable code, and smooth user experiences."
+        />
 
-              <p
-              className="lg:text-lg text-sm font-bold inline-block
-                  bg-gradient-to-r from-[#56bdeb] to-[#ceeefd]
-                  text-transparent bg-clip-text">
-                  My Services
-              </p>                
-          </motion.div>
-
-          {/* Grid Container */}
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }} // Starts animating when 50px into view
-            className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full"          >
-            {services.map((service, index) => (
-              <motion.div
-                key={index}
-                variants={cardVariants}
-                whileHover={{ y: -5, borderColor: "rgba(255, 255, 255, 0.2)" }} // Subtle lift on hover
-                className="bg-[#2c2c2c] rounded-xl p-6 border border-white/5 transition-colors"
+        <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, idx) => {
+            const Icon = service.icon
+            return (
+              <motion.article
+                key={service.title}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: "easeOut" }}
+                viewport={{ once: true, margin: "-50px" }}
+                className="group relative flex flex-col rounded-2xl border border-white/[0.08] bg-zinc-900/40 p-6 sm:p-7 transition-all duration-300 hover:border-sky-400/35 hover:bg-zinc-900/75"
               >
-                {/* Icon */}
-                <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-[#f5f8ff] text-[#1a1a1a] mb-4">
-                  {service.icon}
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-zinc-800/80 text-sky-400 transition-all duration-300 group-hover:border-sky-400/40 group-hover:bg-sky-400/15 group-hover:scale-105">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="font-mono text-xs text-zinc-600 transition-colors group-hover:text-sky-400/80">
+                    {service.index}
+                  </span>
                 </div>
 
-                {/* Title */}
-                <h3 className="text-white text-lg font-medium mb-2">
+                <h3 className="text-lg font-semibold text-zinc-100 mb-2.5 tracking-tight">
                   {service.title}
                 </h3>
 
-                {/* Description */}
-                <p className="text-white text-sm leading-relaxed">
+                <p className="text-sm text-zinc-400 leading-relaxed">
                   {service.desc}
                 </p>
-              </motion.div>
-            ))}
-          </motion.div>
-
+              </motion.article>
+            )
+          })}
         </div>
+      </div>
     </section>
   )
 }

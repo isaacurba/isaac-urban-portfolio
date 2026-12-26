@@ -49,7 +49,7 @@ const WhatIDo = () => {
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow="Services"
           title="What I do"
           description="Practical engineering across the stack—focused on clean architecture, maintainable code, and smooth user experiences."

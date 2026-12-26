@@ -52,12 +52,12 @@ const AboutMe = () => {
 
             <p>
               My core toolkit spans{" "}
-              <span className="text-zinc-200 font-medium">Java, Python, TypeScript, and JavaScript</span>
-              , working with frameworks like{" "}
-              <span className="text-zinc-200 font-medium">Spring Boot, React, FastAPI, and Node.js</span>{" "}
-              alongside <span className="text-zinc-200 font-medium">MongoDB, MySQL, and SQLAlchemy</span>.
-              I integrate testing with <span className="text-zinc-200 font-medium">JUnit and pytest</span>{" "}
-              so features stay dependable as products grow.
+              <span className="text-zinc-200 font-medium">Java, JavaScript, TypeScript, Python, and SQL</span>
+              , working with{" "}
+              <span className="text-zinc-200 font-medium">Spring Boot, Node.js, Express.js, FastAPI, React, Tailwind CSS, and Shadcn UI</span>{" "}
+              alongside{" "}
+              <span className="text-zinc-200 font-medium">PostgreSQL, MySQL, MongoDB, Docker, and JUnit / Pytest / Jest</span>{" "}
+              to keep applications clean and dependable as they grow.
             </p>
 
             <p>

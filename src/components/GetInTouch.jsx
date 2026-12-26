@@ -33,7 +33,7 @@ const GetInTouch = () => {
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeading
-          index="04"
+          index="05"
           eyebrow="Contact"
           title="Get In Touch"
           description="Have a role, freelance project, or idea you'd like to discuss? Send a message and I'll get back to you promptly."

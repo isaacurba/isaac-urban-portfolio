@@ -28,7 +28,7 @@ const Projects = () => {
 
       <div className="relative max-w-6xl mx-auto">
         <SectionHeading
-          index="03"
+          index="04"
           eyebrow="Selected Work"
           title="Projects"
           description="A selection of full-stack applications, backend APIs, and responsive interfaces I've designed and shipped."
